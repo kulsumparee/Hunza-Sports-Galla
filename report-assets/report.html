@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hunza Sports Gala: Website Report</title>
+<style>
+@font-face{font-family:Bebas;src:url('../node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2')}
+@font-face{font-family:Inter;font-weight:100 900;src:url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2')}
+@page{size:A4;margin:16mm 15mm 18mm}
+@page :first{margin:0}
+:root{--navy:#0A1B30;--navy2:#0F2A4A;--gold:#E0A400;--cream:#F6F1E7}
+*{box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;font-size:10pt;line-height:1.55;color:#1a2433;margin:0}
+h1,h2,h3{font-family:Bebas,Impact,sans-serif;font-weight:400;letter-spacing:.02em;margin:0;color:var(--navy2)}
+h2{font-size:26pt;border-bottom:3px solid var(--gold);padding-bottom:4pt;margin:0 0 12pt;line-height:1}
+h3{font-size:15pt;margin:14pt 0 5pt;color:var(--navy)}
+p{margin:0 0 7pt}
+ul{margin:0 0 8pt;padding-left:16pt} li{margin-bottom:2.5pt}
+code,pre{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:8.3pt}
+code{background:#eef1f5;padding:0 3pt;border-radius:2pt}
+pre{background:#0A1B30;color:#F6F1E7;padding:9pt 11pt;border-radius:4pt;white-space:pre-wrap;line-height:1.45;margin:0 0 9pt}
+.cover{height:296.5mm;width:210mm;background:var(--navy);color:var(--cream);margin:0;padding:34mm 22mm 26mm;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always;position:relative;overflow:hidden}
+.cover .bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,27,48,.55),rgba(10,27,48,.92)),url('../public/assets/images/hero-cover-1280.webp') 60% 40%/cover;opacity:1}
+.cover>*{position:relative}
+.cover img.logo{width:44mm;height:44mm;border-radius:50%}
+.cover h1{font-family:Bebas;font-size:68pt;line-height:.92;color:var(--cream)}
+.cover h1 span{color:var(--gold)}
+.cover .sub{font-size:13pt;letter-spacing:.16em;text-transform:uppercase;color:#f2b91a;font-weight:700}
+.cover .meta{font-size:9.5pt;color:#b9c6d8}
+.pb{page-break-before:always}
+.avoid{break-inside:avoid}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10pt}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9pt}
+.card{border:1px solid #d6dce6;border-radius:4pt;padding:8pt 10pt;background:#f7f9fc}
+.card b{color:var(--navy2)}
+figure{margin:0 0 10pt;break-inside:avoid}
+figure img{width:100%;display:block;border:1px solid #cfd6e1;border-radius:3pt}
+figcaption{font-size:8.3pt;color:#586579;margin-top:3pt}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin-bottom:9pt}
+th,td{border:1px solid #d6dce6;padding:4pt 7pt;text-align:left;vertical-align:top}
+th{background:var(--navy2);color:#fff;font-weight:600}
+.score{display:inline-block;min-width:34pt;text-align:center;font-weight:700;color:#0a7a3b}
+.sw{display:inline-block;width:12pt;height:12pt;border-radius:2pt;vertical-align:-2pt;margin-right:4pt;border:1px solid #0003}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:8pt}
+.phones figure img{border-radius:6pt}
+.note{border-left:4px solid var(--gold);background:#fff8e6;padding:7pt 10pt;margin:0 0 9pt}
+</style></head><body>
+
+<section class="cover">
+  <div class="bg"></div>
+  <img class="logo" src="../public/assets/logo/logo.png" alt="">
+  <div>
+    <div class="sub">Website report</div>
+    <h1>Hunza Sports<br><span>Gala</span></h1>
+    <p style="font-size:14pt;margin-top:10pt">Unity, Through Sports. A React, Vite and Tailwind website built from the organisers' real Facebook media.</p>
+  </div>
+  <div class="meta">Prepared 24 October 2026 &middot; Project folder: Hunza-Sports-Galaa<br>Facebook page: facebook.com/HunzaSportsGalaa</div>
+</section>
+
+<h2>1. Project overview</h2>
+<p><b>Hunza Sports Gala</b> is a sports league page on Facebook, introduced as <i>"The best and the biggest event of the North"</i>, with posts tagged Hunza, Gilgit-Baltistan, Pakistan. Its poster slogan is <i>"Unity, Through Sports"</i>. The page has announced <b>Season 4</b> (Opening Ceremony and Tug of War on 7 November, plus a Futsal Championship) and published photos of the <b>Season 3 award ceremony</b> (22 April 2025).</p>
+<p>This project is a complete, production-ready, single-page website for the league. It uses the real logo, real event photographs and the page's own reels, and it contains only facts the page has published. Missing facts (venue, schedule, results) are handled openly with pointers to Facebook rather than invented.</p>
+<div class="grid2">
+<div class="card"><b>What visitors can do</b><ul><li>See the Season 4 announcement with a live countdown</li><li>Browse 22 real photos in a filterable gallery with a full-screen viewer</li><li>Play 10 Facebook reels on demand</li><li>Call, email or open the Facebook page in one tap</li></ul></div>
+<div class="card"><b>What the owners can do</b><ul><li>Edit one data file (<code>src/data/siteData.js</code>) to update events, photos, reels and contacts</li><li>Re-run <code>npm run images</code> to optimise new photos</li><li>Deploy the static <code>dist/</code> folder to any host</li></ul></div>
+</div>
+
+<h2 style="margin-top:16pt">2. Design and features</h2>
+<h3>Design direction</h3>
+<p>A bold, energetic, photo-led sports look on a deep navy base. The palette comes straight from the logo: <span class="sw" style="background:#0F2A4A"></span>navy #0F2A4A (page tones #0A1B30 / #071426), <span class="sw" style="background:#E0A400"></span>gold #E0A400 and <span class="sw" style="background:#F6F1E7"></span>warm white. Headlines use Bebas Neue, labels Barlow Condensed, body text Inter (all self-hosted). The hero uses the sunset tug-of-war cover photo, with the headline <i>"Celebrating Sports. Inspiring Champions."</i></p>
+<h3>Sections</h3>
+<table>
+<tr><th style="width:24%">Section</th><th>Contents</th></tr>
+<tr><td>Navbar</td><td>Real round logo, Home / About / Events / Gallery / Highlights / Contact, current-section highlight, mobile menu (opens, closes on link click and Escape, <code>aria-expanded</code>)</td></tr>
+<tr><td>Hero</td><td>Cover photo, headline, "Explore Events" and "Watch Highlights" buttons, "Season 4 · 7 November" strip labelled "Announced by organisers on Facebook" with a live countdown that hides itself after the date</td></tr>
+<tr><td>About</td><td>What the league is, using the page's own words; key facts; a pull quote from the Nowruz reel; mention that hashtags and press materials reference Aliabad United Sport Club</td></tr>
+<tr><td>Events</td><td>Upcoming: Season 4 Opening Ceremony and Tug of War (7 November), Season 4 Futsal Championship (date to be announced on Facebook). Past: Season 3 Award Ceremony (22 April 2025). Venue and schedule notes point to Facebook</td></tr>
+<tr><td>Gallery</td><td>22 real photos, responsive masonry, filter chips, custom lightbox with arrows, Esc, swipe, focus trap, captions</td></tr>
+<tr><td>Video highlights</td><td>5 captioned reels in a scroll-snap carousel, 5 more in "More reels", click-to-play facade, "Watch on Facebook" fallback, "See all reels on Facebook"</td></tr>
+<tr><td>Season 3 highlights</td><td>Honest highlights built from the award ceremony photos; no results table; "Follow for results" button</td></tr>
+<tr><td>Community</td><td>Follow on Facebook, call or email the organisers, "Cheer your team" prompt. No invented registration process</td></tr>
+<tr><td>Contact and footer</td><td>Phone (tel:), email (mailto:), Facebook link with copy buttons; footer with logo, links and the line "Content and media courtesy of the Hunza Sports Gala Facebook page"</td></tr>
+</table>
+<h3>Quality features</h3>
+<ul>
+<li>Performance: WebP images (640px thumbnails, 1600px large, four hero sizes), width and height attributes, lazy loading below the fold, hero image eager with <code>fetchpriority="high"</code> and preload, fonts preloaded, reels load only on click.</li>
+<li>Accessibility: skip link, semantic landmarks, visible gold focus rings, descriptive alt text that never names people, <code>prefers-reduced-motion</code> support, keyboard-operable lightbox and menu.</li>
+<li>SEO and sharing: page title, meta description, theme colour, Open Graph and Twitter tags, a 1200x630 share image, favicon set made from the real logo, <code>lang="en"</code>, robots.txt.</li>
+</ul>
+
+<h2 style="margin-top:16pt">3. Technologies used</h2>
+<table>
+<tr><th style="width:30%">Technology</th><th>Use</th></tr>
+<tr><td>React 19</td><td>Component-based UI</td></tr>
+<tr><td>Vite 8</td><td>Dev server and production build (relative base path)</td></tr>
+<tr><td>JavaScript (ES modules)</td><td>All source code</td></tr>
+<tr><td>Tailwind CSS v4 (<code>@tailwindcss/vite</code>)</td><td>Styling with a brand theme in <code>src/index.css</code></td></tr>
+<tr><td>lucide-react</td><td>Icons (Facebook logo is an inline SVG because lucide no longer ships brand icons)</td></tr>
+<tr><td>@fontsource packages</td><td>Self-hosted Bebas Neue, Barlow Condensed, Inter</td></tr>
+<tr><td>sharp</td><td>Photo optimisation (<code>npm run images</code>)</td></tr>
+<tr><td>Pillow, NumPy, SciPy (Python, optional)</td><td>Transparent logo and favicons (<code>scripts/make_logo.py</code>)</td></tr>
+<tr><td>puppeteer-core + Chrome (optional)</td><td>Screenshots, interaction tests, share image</td></tr>
+</table>
+<p>No animation library was added: scroll-reveals, the countdown and the carousel are small custom components, which keeps the JavaScript bundle at about 84 kB gzipped.</p>
+
+<h3>Test and audit results</h3>
+<table>
+<tr><th>Lighthouse (production build, headless Chrome)</th><th>Performance</th><th>Accessibility</th><th>Best practices</th><th>SEO</th></tr>
+<tr><td>Mobile (simulated slow 4G)</td><td><span class="score">93</span></td><td><span class="score">100</span></td><td><span class="score">100</span></td><td><span class="score">100</span></td></tr>
+<tr><td>Desktop</td><td><span class="score">100</span></td><td><span class="score">100</span></td><td><span class="score">100</span></td><td><span class="score">100</span></td></tr>
+</table>
+<p>Mobile: first paint 1.5 s, largest paint 3.2 s (hero photo), layout shift 0, blocking time 10 ms. Desktop: largest paint 0.6 s.</p>
+<p><b>Automated interaction checks: 50 of 50 passed</b> (<code>npm run test:e2e</code>): every nav and hero link scrolls to its section; mobile menu opens, closes on Escape and on link click; lightbox opens, arrows wrap, Escape closes and returns focus, Tab stays trapped, swipe works on touch; gallery filter works; copy button works; tel, mailto and Facebook links are correct; every image has alt text and loads; no console errors; no failed network requests; no horizontal scroll at 390 px or 1440 px; reduced-motion shows content immediately; countdown strip hides after 7 November.</p>
+
+<h2 class="pb">4. Screenshots of the finished website</h2>
+<figure><img src="pdf/viewport-desktop.jpg" alt=""><figcaption>Desktop (1440 px): hero with cover photo, headline, buttons and the Season 4 countdown strip.</figcaption></figure>
+<div class="phones" style="grid-template-columns:1.25fr 1fr 1fr">
+<figure><img src="pdf/viewport-tablet.jpg" alt=""><figcaption>Tablet (820 px) hero.</figcaption></figure>
+<figure><img src="pdf/viewport-mobile.jpg" alt=""><figcaption>Mobile (390 px) hero.</figcaption></figure>
+<figure><img src="pdf/mobile-menu.jpg" alt=""><figcaption>Mobile menu open.</figcaption></figure>
+</div>
+
+<h3 class="pb">Desktop sections</h3>
+<figure><img src="pdf/section-about-desktop.jpg" alt=""><figcaption>About: purpose, key facts, tug-of-war photo and pull quote from the Nowruz reel.</figcaption></figure>
+<figure><img src="pdf/section-events-desktop.jpg" alt="" style="width:86%;margin:0 auto"><figcaption>Events: upcoming Season 4 cards (with live countdown) and the past Season 3 award ceremony. No venue or time is invented.</figcaption></figure>
+<figure><img src="pdf/section-gallery-desktop.jpg" alt="" style="width:80%;margin:0 auto"><figcaption>Gallery: 22 real photos with filter chips (All, Tug of war, Award ceremony, Crowd, Season 4).</figcaption></figure>
+<figure><img src="pdf/lightbox-desktop.jpg" alt=""><figcaption>Lightbox: keyboard arrows, Esc, focus trap, swipe, caption and counter.</figcaption></figure>
+<figure class="pb"><img src="pdf/section-highlights-desktop.jpg" alt="" style="width:88%;margin:0 auto"><figcaption>Video highlights: five captioned reels, five more reels, and the link to all reels on Facebook.</figcaption></figure>
+<figure><img src="pdf/section-season-3-desktop.jpg" alt=""><figcaption>Season 3 highlights from the award ceremony photos, with a "Follow for results" call to action instead of invented results.</figcaption></figure>
+<div class="grid2" style="align-items:start">
+<figure><img src="pdf/section-community-desktop.jpg" alt=""><figcaption>Community call to action.</figcaption></figure>
+<figure><img src="pdf/section-contact-desktop.jpg" alt=""><figcaption>Contact with tel, mailto and Facebook links.</figcaption></figure>
+</div>
+
+<h3 class="pb">Mobile sections (390 px)</h3>
+<div class="phones">
+<figure><img src="pdf/m-about.jpg" alt=""><figcaption>About</figcaption></figure>
+<figure><img src="pdf/m-events.jpg" alt=""><figcaption>Events</figcaption></figure>
+<figure><img src="pdf/m-gallery.jpg" alt=""><figcaption>Gallery (two columns)</figcaption></figure>
+<figure><img src="pdf/m-highlights.jpg" alt=""><figcaption>Reels carousel</figcaption></figure>
+<figure><img src="pdf/m-season-3.jpg" alt=""><figcaption>Season 3 highlights</figcaption></figure>
+<figure><img src="pdf/m-contact.jpg" alt=""><figcaption>Contact</figcaption></figure>
+</div>
+
+<h2 class="pb">5. Project folder structure</h2>
+<pre>Hunza-Sports-Galaa/
+  index.html                 title, meta, Open Graph, favicon links
+  vite.config.js             React + Tailwind plugins, relative base
+  package.json
+  README.md
+  Hunza_Sports_Galaa_Website_Report.pdf
+  public/
+    favicon.ico, favicon-32.png, favicon-192.png, apple-touch-icon.png
+    og-image.jpg, robots.txt
+    assets/
+      logo/     logo.png, logo-128.png/.webp, logo-512.webp,
+                logo-full-transparent-*.png, logo-original.jpg
+      images/   optimised WebP photos (-640 thumbs, -1600 large)
+      videos/   (empty on purpose, see README.txt)
+  source-media/ original full-size photos + press release (not deployed)
+  src/
+    main.jsx, App.jsx, index.css
+    data/       siteData.js  (edit this), imageMeta.json (generated)
+    lib/        media.js
+    hooks/      useInView.js, useActiveSection.js
+    components/ Navbar, Hero, Countdown, About, EventsSection, EventCard,
+                Gallery, Lightbox, VideoHighlights, ReelCard, Achievements,
+                Community, ContactSection, CopyButton, Footer,
+                Reveal, SectionHeading, FacebookIcon
+  scripts/      build-images.mjs, make_logo.py, og-image.mjs/.html,
+                screenshots.mjs, shots-interactive.mjs, test-interactions.mjs
+  report-assets/ screenshots and the HTML used for this PDF</pre>
+
+<h2>6. How to run the website</h2>
+<p><b>Windows (Cursor) or any OS.</b> Install Node.js 20.19 or newer, open the folder in Cursor, open a terminal and run:</p>
+<pre>npm install      # once
+npm run dev      # http://localhost:5173
+npm run build    # creates dist/
+npm run preview  # serves dist/ at http://localhost:4173</pre>
+<div class="note">If PowerShell blocks <code>npm</code> ("running scripts is disabled"), use Command Prompt or Git Bash, or call <code>npm.cmd</code>. Do not copy <code>node_modules</code> or <code>dist</code> from another computer; run <code>npm install</code> on Windows.</div>
+<h3>Updating content</h3>
+<p>Edit <code>src/data/siteData.js</code>: contact details (<code>site</code>), Season 4 date and countdown (<code>season4</code>), event cards (<code>events</code>), gallery (<code>gallery</code>), reels (<code>featuredReels</code>, <code>moreReels</code>) and Season 3 block (<code>season3</code>). To add a photo, place the original in <code>source-media/originals/</code>, add it to <code>scripts/build-images.mjs</code>, run <code>npm run images</code> and add a gallery entry.</p>
+
+<h2 style="margin-top:16pt">7. Deployment</h2>
+<p>The site is static. Run <code>npm run build</code> and publish the <code>dist/</code> folder. Asset paths are relative, so it works in any folder or sub-path.</p>
+<table>
+<tr><th style="width:22%">Host</th><th>Steps</th></tr>
+<tr><td>Netlify</td><td>Import the repository (or drag and drop <code>dist/</code>). Build command <code>npm run build</code>, publish directory <code>dist</code>.</td></tr>
+<tr><td>Vercel</td><td>Import the repository. The Vite preset is detected: build <code>npm run build</code>, output <code>dist</code>.</td></tr>
+<tr><td>Cloudflare Pages</td><td>Connect the repository. Build command <code>npm run build</code>, output directory <code>dist</code>.</td></tr>
+<tr><td>GitHub Pages</td><td>Use a GitHub Actions workflow that runs <code>npm ci &amp;&amp; npm run build</code> and deploys <code>dist/</code> with <code>actions/deploy-pages</code>, or push the contents of <code>dist/</code> to a <code>gh-pages</code> branch.</td></tr>
+</table>
+<div class="note"><b>After deployment:</b> in <code>index.html</code> replace the <code>og:image</code> and <code>twitter:image</code> value <code>/og-image.jpg</code> with the full URL (<code>https://YOUR-DOMAIN/og-image.jpg</code>) and add <code>og:url</code> and a canonical link, because social networks need absolute URLs.</div>
+
+<h2 class="pb">8. Information and media still needed</h2>
+<ul>
+<li><b>Season 4 venue and schedule</b> for the opening ceremony and tug of war, and the <b>date</b> of the Futsal Championship. The site currently says "follow the Facebook page for details".</li>
+<li><b>Season 3 results and winners.</b> None were published in the material collected, so the site shows a Season 3 highlights section and a "Follow for results" button instead of a results table.</li>
+<li><b>Exact start time</b> for 7 November. The countdown runs to the start of that day, Pakistan time, and says so.</li>
+<li><b>Year confirmation:</b> the announcement says "7 November" without a year. 2026 is inferred from the post date (24 October 2026). Change <code>season4.startsAt</code> if that is wrong.</li>
+<li><b>Higher-resolution logo</b>, ideally vector (SVG or PDF) or a transparent PNG. The current logo was cut from the 2048 px profile image and its white corners were removed.</li>
+<li><b>More photos and original video files.</b> Only 23 of roughly 70 page photos were collected, and no video files exist locally.</li>
+<li><b>Titles or captions</b> for the five reels shown under "More reels".</li>
+<li><b>Official website and other social accounts</b> (Instagram, YouTube and so on). Only Facebook is confirmed, so only Facebook is linked.</li>
+<li><b>Confirmation of the organiser name.</b> Hashtags and the press release letterhead reference Aliabad United Sport Club; the About section words it that way and claims no more.</li>
+<li>The <b>press release letter</b> (24 April 2025, Urdu) is stored in <code>source-media/</code> but not displayed or described because its text was not read.</li>
+</ul>
+
+<h2 style="margin-top:16pt">9. Data sourcing and limitations</h2>
+<ul>
+<li><b>Source.</b> Only information visible on the public Facebook page was used: page name and intro, phone 0347 0916030, email Aliabadunited11@gmail.com, the location tag, the Season 4 announcement posts, the 8 February teaser, the Nowruz reel text, and the Season 3 award ceremony photos dated 22 April 2025.</li>
+<li><b>Not accessible.</b> The Facebook About and Videos tabs could not be read, so there may be details (history, mission statement, further contacts) that are not on the site.</li>
+<li><b>Photos.</b> 23 of roughly 70 photos were collected. The gallery uses 22 of them; the press release letter is excluded.</li>
+<li><b>Videos.</b> No video files were downloaded (Facebook does not offer downloads). Ten public reels are embedded with Facebook's official plugin, loaded when a visitor clicks. Reels 6 to 10 had no known captions, so they are labelled generically.</li>
+<li><b>Embed status.</b> Tested in headless Chrome on 24 October 2026: clicking a reel loads the Facebook plugin player; the player rendered and playback started (video time advanced, ready state 4). Reel poster images shown before clicking are photos from the site, not the reels' own thumbnails. Some reels are landscape, so Facebook letterboxes them inside the portrait card (white bands from Facebook's player). Embeds may not load for visitors who block third-party content; the "Watch on Facebook" link is always shown.</li>
+<li><b>Verified in a headless Chrome only.</b> Layouts were checked at 1440, 820 and 390 px and in automated tests. Real-device testing (iOS Safari, Android Chrome, Windows Edge) was not performed.</li>
+<li><b>Photo descriptions.</b> Alt texts describe what is visible and do not identify anyone. Some ceremony photos show a printed board with a prize amount; the site does not mention or interpret it.</li>
+<li><b>Phone link.</b> The number is displayed as published (0347 0916030) and linked as +92 347 0916030 for dialling.</li>
+</ul>
+</body></html>

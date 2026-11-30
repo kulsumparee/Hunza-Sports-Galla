@@ -1,0 +1,21 @@
+// Screenshots of interactive states (lightbox, mobile menu) for the report.
+import puppeteer from 'puppeteer-core'
+const url = process.argv[2] || 'http://localhost:5173/'
+const b = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--hide-scrollbars'] })
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+let p = await b.newPage()
+await p.setViewport({ width: 1440, height: 900 })
+await p.goto(url, { waitUntil: 'networkidle0' })
+await p.evaluate(() => document.getElementById('gallery').scrollIntoView({ behavior: 'instant' }))
+await sleep(600)
+await p.evaluate(() => document.querySelectorAll('#gallery ul li button')[3].click())
+await sleep(1200)
+await p.screenshot({ path: 'report-assets/lightbox-desktop.png' })
+await p.close()
+p = await b.newPage()
+await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+await p.goto(url, { waitUntil: 'networkidle0' })
+await p.tap('button[aria-controls="mobile-menu"]')
+await sleep(500)
+await p.screenshot({ path: 'report-assets/mobile-menu.png' })
+await b.close()
